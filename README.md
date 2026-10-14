@@ -58,12 +58,10 @@ conda activate pySCHED
 
 ### pip (not recommended)
 
-**pySCHED** requires an older version of both NumPy and setuptools, therefore we do not recommend installing it outside of a dedicated (virtual) environment. 
-If you want to install **pySCHED** using `pip`, it can be used directly:
+**pySCHED** has version requirements on several packages, like NumPy and Matplotlib. We therefore do not recommend installing it outside of a dedicated (virtual) environment. 
+However, if you want to install **pySCHED** using `pip`, it can be used directly:
 
 ```bash
-sudo pip3 install 'numpy<1.24'
-sudo pip3 install 'setuptools<60'
 sudo pip3 install pythonSCHED
 ```
 

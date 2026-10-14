@@ -130,9 +130,9 @@ def srread(input_iterator, stdin, select, thiscat):
             encoded_alias = [util.resize_string(
                 source, s.schc1.srcname.itemsize, "source").encode()
                              for source in values["source"] if source != ""]
-            if np.in1d(encoded_alias, 
+            if np.isin(encoded_alias, 
                        np.where(s.schn1.srcatn[:s.schn1.nsrc] == 0, 
-                                s.schc1.srcname[:s.schn1.nsrc], 0)).any():
+                                s.schc1.srcname[:s.schn1.nsrc], b"")).any():
                 keepit = True
                 srused = True
         else:
