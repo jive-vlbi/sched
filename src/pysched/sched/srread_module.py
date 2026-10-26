@@ -201,7 +201,7 @@ def srread(input_iterator, stdin, select, thiscat):
             else:
                 s.errlog("SRREAD: Programming error with equinox")
                 
-            if not re.match("[A-Z0-9 ]", entry.calcode[0]):
+            if not re.match(r"[A-Z0-9 ]", entry.calcode[0]):
                 s.errlog("SRREAD: Illegal character {} in CALCODE for {}".format(
                     entry.calcode[0], entry.source[0]))
 

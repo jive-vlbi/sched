@@ -1407,12 +1407,12 @@ def block_def2str(name, block_def, keyword="def", mode_stations={}):
 
 def str2def(s):
     s = s.strip()
-    s = re.sub("\s", "_", s)
-    s = re.sub("[;:=]", "X", s)
+    s = re.sub(r"\s", "_", s)
+    s = re.sub(r"[;:=]", "X", s)
     return s[:32]
 
 def str2val(s):
-    if (len(s) == 0) or re.match(".*[\s;:=&*$].*", s):
+    if (len(s) == 0) or re.match(r".*[\s;:=&*$].*", s):
         # pre-undo all standard C-quoting rules
         s = s.replace('\\', '\\\\')
         s = s.replace('"', '\\"')

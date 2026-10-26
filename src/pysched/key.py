@@ -113,25 +113,25 @@ class Parser:
     """
     def __init__(self, input_, record_defaults={}, state_defaults={}):
         # (?=...): look-ahead, but doesn't consume
-        token_separator = "(?=[\s,/]|$)" 
+        token_separator = r"(?=[\s,/]|$)" 
         self.scanner = re.Scanner([
-            ("\![^\n]*", None),
-            ("[ \t]+", None),
-            ("\n|(\r\n)", lambda s, t: ("newline", None)),
+            (r"\![^\n]*", None),
+            (r"[ \t]+", None),
+            (r"\n|(\r\n)", lambda s, t: ("newline", None)),
             ("=", lambda s, t: ("equal", None)),
-            ("('[^'\n]*')|(\"[^\"\n]*\")", s_quote), 
+            (r"('[^'\n]*')|(\"[^\"\n]*\")", s_quote), 
             (",", lambda s, t: ("comma", None)),
-            ("[+-]?[0-9]+:[0-9]+:[0-9]+(\.[0-9]*)?" + token_separator, s_angle),
-            ("[+-]?[0-9]+:[0-9]+(\.[0-9]*)?" + token_separator, s_angle),
-            ("[+-]?[0-9]*\.[0-9]+(E[+-][0-9]{1,3})?(?![A-Za-z_0-9()])" + 
+            (r"[+-]?[0-9]+:[0-9]+:[0-9]+(\.[0-9]*)?" + token_separator, s_angle),
+            (r"[+-]?[0-9]+:[0-9]+(\.[0-9]*)?" + token_separator, s_angle),
+            (r"[+-]?[0-9]*\.[0-9]+(E[+-][0-9]{1,3})?(?![A-Za-z_0-9()])" + 
              token_separator, s_number),
-            ("[+-]?[0-9]+\.?(?![A-Za-z_0-9()])" + token_separator, s_number),
-            ("\([\d*+\-/.()E\s]+\)", s_expression),
+            (r"[+-]?[0-9]+\.?(?![A-Za-z_0-9()])" + token_separator, s_number),
+            (r"\([\d*+\-/.()E\s]+\)", s_expression),
             # keywords can be sliced
-            ("[A-Za-z0-9][:()A-Za-z_0-9_+-]*(?=([ \t=/\n]|(\r\n)))", 
+            (r"[A-Za-z0-9][:()A-Za-z_0-9_+-]*(?=([ \t=/\n]|(\r\n)))", 
              s_keyword),
-            ("[@\.$:()/A-Za-z_0-9\_+*-]+", s_value),
-            ("[^\n]*", s_misc)
+            (r"[@\.$:()/A-Za-z_0-9\_+*-]+", s_value),
+            (r"[^\n]*", s_misc)
         ])
         self.set_defaults(record_defaults, state_defaults)
         self.input_stack = collections.OrderedDict()
@@ -248,12 +248,12 @@ class Parser:
     # control keywords, they mainly support interactive usage,
     # so need to be responsive (handle it when enter is pressed, 
     # instead of waiting for a '/' end marking)
-    control_re = re.compile("^\s*(" +
-                            "|".join(("SAVE\s(?P<save>.*)", 
-                                      "HELP\s(?P<help>.*)", 
-                                      "SHOW\s(?P<show>.*)", 
-                                      "@(?P<include>.*)")) +
-                            ")", 
+    control_re = re.compile(r"^\s*(" +
+                            "|".join((r"SAVE\s(?P<save>.*)", 
+                                      r"HELP\s(?P<help>.*)", 
+                                      r"SHOW\s(?P<show>.*)", 
+                                      r"@(?P<include>.*)")) +
+                            r")", 
                             flags=re.IGNORECASE)
     default_file = "sched.par"
     def _handle_control(self, match):
@@ -384,7 +384,7 @@ def print_tree(res):
         for (k, v) in chunk:
             logging.debug("%s %s", str(k), str(v))
             e_text = "\t%s : %s" % (repr(k), repr(v))
-            j_text = re.sub("'", '"', e_text)
+            j_text = re.sub(r"'", '"', e_text)
             chunk_text.append(j_text)
         logging.debug("Rendered: %s", chunk_text)
         all_chunks_text.append("\t{\n%s\n\t}" % (",\n".join(chunk_text)))
