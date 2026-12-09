@@ -221,7 +221,7 @@ SOURCE SCAN SUMMARY FOR SOURCES LISTED ABOVE
   W3OH       vsop1cm.set           12 13 17                          2.708    40.625
   0212+735   vsop1cm.set           12 13 17                          0.217     3.250
   3C84       vsop1cm.set           12 13 17                          0.108     1.625
-  0552+398   vsop6cm.set           2 3 4 5 6 7 8 9                  12.408    92.375
+  0552+398   vsop6cm.set           2 3 4 5 6 7 8 9                  12.408    91.400
   1928+738   vsop6cm.set           1 2 3 4 5 6 7 8 9                 4.225   200.958
 
 
