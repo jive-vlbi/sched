@@ -1,11 +1,11 @@
 import requests
 from packaging import version
 
-import pkg_resources
+from importlib.metadata import PackageNotFoundError, version as get_version
 
 try:
-    pysched_version = pkg_resources.get_distribution("pythonSCHED").version
-except:
+    pysched_version = get_version("pythonSCHED")
+except PackageNotFoundError:
     pysched_version = "unknown"
 
 def get_latest_version():

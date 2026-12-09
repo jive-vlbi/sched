@@ -22,7 +22,7 @@ def times(lst, start, stop, day, year):
         if len(indices) == 0:
             s.errlog("TIMES: LST specified but station not in catalog")
 
-        s.schn1.lststa = indices[0] + 1
+        s.schn1.lststa = indices[0, 0] + 1
         s.schn1.lst = True
     else:
         s.schn1.lst = False

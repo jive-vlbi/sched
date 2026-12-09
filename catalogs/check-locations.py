@@ -40,7 +40,7 @@ def getAntennas (filename, stopPattern=None, startPattern=None, useCounter=False
                 print (f"Stopping at line: '{line}'")
                 break
 
-            m = re.match ("^ .*DBNAME=(?P<antenna>[^ ]+).*$", line)
+            m = re.match (r"^ .*DBNAME=(?P<antenna>[^ ]+).*$", line)
 
             if m:
                 addOne (m.group("antenna"), antennas)

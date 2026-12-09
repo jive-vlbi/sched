@@ -35,10 +35,8 @@ where the optional parameter `-p`  retrieves the graphical mode in order to be a
 
 ### Dependecies
 
-- Python (>= 3.6).
+- Python (>= 3.9).
 - A Fortran compiler.
-- NumPy (>= 1.16, < 1.24).
-- Setuptools (<60)
 - Git.
 
 #### PyQt5 dependencies
@@ -58,12 +56,10 @@ conda activate pySCHED
 
 ### pip (not recommended)
 
-**pySCHED** requires an older version of both NumPy and setuptools, therefore we do not recommend installing it outside of a dedicated (virtual) environment. 
-If you want to install **pySCHED** using `pip`, it can be used directly:
+**pySCHED** has version requirements on several packages, like NumPy and Matplotlib. We therefore do not recommend installing it outside of a dedicated (virtual) environment. 
+However, if you want to install **pySCHED** using `pip`, it can be used directly:
 
 ```bash
-sudo pip3 install 'numpy<1.24'
-sudo pip3 install 'setuptools<60'
 sudo pip3 install pythonSCHED
 ```
 
@@ -179,6 +175,7 @@ We therefore recommend to unset this variable before running pySCHED (which woul
 * __v1.28.6 (2026-09-15)__: Make the code compatible with compilers implementing the Fortran 2023 standard.
 * __v1.29.0 (2026-09-22)__: Enable BBC numbers larger than 16 in VEX writing.
 * __v1.29.1 (2026-10-09)__: Copy KVN pointing sector writing introduced in 1.26.0 to Python VEX writing routines, for both VEX 1 and 2.
+* __v2.0.0 (2026-10-15)__: Switch to a new build system back-end (meson). This allows us to stop using the NumPy distutils package and therefore drop the version pins on NumPy (<1.25) and setuptools (<60).
 
 
 # Contact

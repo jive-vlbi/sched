@@ -431,7 +431,7 @@ def write_correlator(sum_file, scans, scan_offset, setup_files):
         data_rate = {scan_index: 0 for scan_index, _ in experiment_scans}
     else:
         n_pols = 2 if s.schco.corpol else 1
-        data_rate = {scan_index: 4 * n * (n + 1) *
+        data_rate = {scan_index: 4.0 * n * (n + 1) *
                      scan_setup_file[scan_index].mschn * s.schco.corchan *
                      n_pols * scan_setup_file[scan_index].fspeed /
                      s.schco.coravg
